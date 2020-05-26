@@ -5,11 +5,14 @@ Die Kommunikation im dezentralen Modus (Platform <-> Senoren /aktoren) folgt üb
 
 https://gist.github.com/christofluethi/1be3b5e6b9010a4d4bdcf2a892fedb47
 
-Sofern die Platform Zentral eingesetzt wird muss die Netzwerkinfrastruktur entsprechend in den Gewächsräumen ausgebaut werden und der Adressraum des Netzwerkes gemäss der nachfolgenden Tabelle definiert sein:
+Sofern die Platform Zentral eingesetzt wird muss die Netzwerkinfrastruktur entsprechend in den Räumen ausgebaut werden und die Einbindung in das Netzwerkes gemäss der nachfolgender Beschreibung erfolgen:
 
-In der mittleren Architektur werden die physikalischen Adressen nach folgendem Schema vergeben:
-vorgegebenen Subnetzmaske 255.255.255.0 
 
+### Logischer Layer
+Alle an die digitalproduction Plattform angeschlossenen Geräte sollten mittles mDNS Service angebunden werden.
+Hierzu sollte die Gerätenamen alle auf XXX.local enden. Zusätzliche Infos für die Anbindung von Geräten über mDNS: siehe mDNS-Einbindung
+
+### Physikalischer Layer
 Verfügbare IP-Range pro IPV4 Netzwerk: 254
 Broadcast-Adresse
 * Adresse 0 (1):                    Router         (Client)
@@ -18,3 +21,13 @@ Broadcast-Adresse
 * Adressen 25-249 (225):         Aktoren         (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung) 45 / Roboter
 * Adressen 250-255 (5):         digitalproduction Platform          (Raspberry Pi) 
 
+### mDNS-Einbindung
+
+Die mDNS-Einbindung ist im Rahmen als MDNSDiscoveryService implementiert. Um die Entwicklung zu erleichtern, müssen Binding-Entwickler lediglich einen MDNSDiscoveryParticipant implementieren. Hier muss der Entwickler nur vier einfache Methoden implementieren:
+
+    getServiceType - Definiert den mDNS-Diensttyp : _http._tcp.local
+
+.
+getSupportedThingTypeUIDs - Gibt die Liste der Ding-Typ-UIDs zurück, die dieser Teilnehmer unterstützt. Der Suchdienst verwendet diese Methode aller registrierten Suchteilnehmer, um die Liste der derzeit unterstützten Ding-Typ-UIDs zurückzugeben.
+getThingUID - Erstellt eine Thing-UID aus den mDNS-Dienstinformationen oder gibt null zurück, wenn dies nicht möglich ist. Diese Methode wird während der Ergebniserstellung vom Discovery-Dienst aufgerufen, um eine eindeutige Ding-UID für das Ergebnis bereitzustellen.
+createResult - Erstellt das DiscoveryResult aus dem mDNS-Ergebnis. Diese Methode wird vom Suchdienst aufgerufen, um das eigentliche Suchergebnis zu erstellen. Sie verwendet die getThingUID-Methode, um die Ding-UID des Ergebnisses zu erstellen.
