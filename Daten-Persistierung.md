@@ -6,18 +6,17 @@ Die Daten können zu einem späteren Zeitpunkt abgerufen werden, z.B. um Ihr Sys
 openHAB persistiert Item-Zustände in einer Datenbank, und die meisten gängigen Datenbanken werden unterstützt.
 Sie können mehr als ein Persistenz-Add-On geladen haben, und jedes davon kann unabhängig konfiguriert werden.
 
-Eine vollständige Liste der unterstützten Persistenz-Add-ons finden Sie im Abschnitt [persistence](/addons/#persistence) der openHAB-Online-Dokumentation.
-
 Konfigurationsanweisungen finden Sie in der Dokumentation [available persistence service add-on](/addons/#persistence) für das von Ihnen gewählte Persistenz-Add-on.
 
 ## Standard-Persistenzdienst
 
 Es ist wichtig, einen Standard-Persistenzdienst auszuwählen.
-Dies sollten Sie auch dann tun, wenn Sie nur ein Persistenz-Add-on installiert haben.
 
 Um einen Standard-Persistenzdienst auszuwählen, wählen Sie in der Paper UI Konfiguration und dann System im Seitenmenü.
-Scrollen Sie nach unten zu "Persistence" und wählen Sie Ihren Standard-Persistenzdienst aus der Dropdown-Liste.
+Scrollen Sie nach unten zu "Persistence" und wählen Sie folgenden Standard-Persistenzdienst aus der Dropdown-Liste:
+**InfluxDB (0.9 and newer) Persistence**
 Beachten Sie, dass Sie zuerst ein Persistenz-Add-on installieren müssen, bevor Sie diese Auswahl treffen können.
+Gehen Sie hierzu unter Addons zu InfluxDB persistance v0.9 and newer und klicken sie auf installieren. 
 Stellen Sie sicher, dass Sie Ihre Wahl speichern, sobald Sie Ihren Standard-Dienst ausgewählt haben.
 
 ## Persistenz-Konfiguration
@@ -25,7 +24,10 @@ Stellen Sie sicher, dass Sie Ihre Wahl speichern, sobald Sie Ihren Standard-Dien
 Anhand der folgenden Informationen können Sie feststellen, welche Zustände von Item persistent sind, wann sie persistent sind und wo sie gespeichert sind.
 
 Persistenzstrategien werden in einer Datei namens `<persistenceservice>.persist` konfiguriert, die in `$OPENHAB_CONF/persistence` gespeichert ist.
-Ersetzen Sie "persistenceservice" durch den Namen Ihres Persistenz-Add-ons (z.B. `rrd4j.persist`).
+ Das passiert in der Datei influxdb.cfg:
+
+```sudo vim /etc/openhab2/services/influxdb.cfg```
+
 
 ### Persistenz-Trigger
 
@@ -110,5 +112,3 @@ Strategien {
         everyDay : "0 0 0 0 * * * ?"
 
       
-
-Übersetzt mit www.DeepL.com/Translator (kostenlose Version)
