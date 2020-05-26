@@ -12,10 +12,9 @@ vorgegebenen Subnetzmaske 255.255.255.0
 
 Verfügbare IP-Range pro IPV4 Netzwerk: 254
 Broadcast-Adresse
-Adresse 0 (1):                    Router         (Client)
-Adressen 1-4 (4):               Reserve  
-Adressen 5-24 (20):             Sensoren     (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras) 4 / Roboter
-Adressen 25-249 (225):         Aktoren         (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung) 45 / Roboter
-* Aufteilung des IP-Range 25-69 wie folgt : 25--> Lift Steuerung 26 - 69-> Restliche Aktoren
-Adressen 250-255 (5):         digitalproduction Platform          (Raspberry Pi) 
+* Adresse 0 (1):                    Router         (Client)
+* Adressen 1-4 (4):               Reserve  
+* Adressen 5-24 (20):             Sensoren     (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras) 4 / Roboter
+* Adressen 25-249 (225):         Aktoren         (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung) 45 / Roboter
+* Adressen 250-255 (5):         digitalproduction Platform          (Raspberry Pi) 
 
