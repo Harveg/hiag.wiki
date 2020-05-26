@@ -1,0 +1,114 @@
+# Persistence
+
+openHAB kann Daten über die Zeit speichern; dies wird als Persistence bezeichnet.
+Die Daten können zu einem späteren Zeitpunkt abgerufen werden, z.B. um Ihr System nach dem Start wiederherzustellen oder um Diagramme für die Anzeige auf einer Benutzeroberfläche vorzubereiten.
+
+openHAB persistiert Item-Zustände in einer Datenbank, und die meisten gängigen Datenbanken werden unterstützt.
+Sie können mehr als ein Persistenz-Add-On geladen haben, und jedes davon kann unabhängig konfiguriert werden.
+
+Eine vollständige Liste der unterstützten Persistenz-Add-ons finden Sie im Abschnitt [persistence](/addons/#persistence) der openHAB-Online-Dokumentation.
+
+Konfigurationsanweisungen finden Sie in der Dokumentation [available persistence service add-on](/addons/#persistence) für das von Ihnen gewählte Persistenz-Add-on.
+
+## Standard-Persistenzdienst
+
+Es ist wichtig, einen Standard-Persistenzdienst auszuwählen.
+Dies sollten Sie auch dann tun, wenn Sie nur ein Persistenz-Add-on installiert haben.
+
+Um einen Standard-Persistenzdienst auszuwählen, wählen Sie in der Paper UI Konfiguration und dann System im Seitenmenü.
+Scrollen Sie nach unten zu "Persistence" und wählen Sie Ihren Standard-Persistenzdienst aus der Dropdown-Liste.
+Beachten Sie, dass Sie zuerst ein Persistenz-Add-on installieren müssen, bevor Sie diese Auswahl treffen können.
+Stellen Sie sicher, dass Sie Ihre Wahl speichern, sobald Sie Ihren Standard-Dienst ausgewählt haben.
+
+## Persistenz-Konfiguration
+
+Anhand der folgenden Informationen können Sie feststellen, welche Zustände von Item persistent sind, wann sie persistent sind und wo sie gespeichert sind.
+
+Persistenzstrategien werden in einer Datei namens `<persistenceservice>.persist` konfiguriert, die in `$OPENHAB_CONF/persistence` gespeichert ist.
+Ersetzen Sie "persistenceservice" durch den Namen Ihres Persistenz-Add-ons (z.B. `rrd4j.persist`).
+
+### Persistenz-Trigger
+
+Die Persistenz des Zustands eines Items kann ausgelöst werden, wenn sich der Zustand des Items ändert oder wenn das Item aktualisiert wird (auch wenn sich sein Zustand nicht geändert hat).
+Persistenz kann auch durch ein zeitbezogenes Ereignis ausgelöst werden (siehe Cron Persistence Triggers weiter unten).
+
+### Strategien
+
+Dieser Abschnitt erlaubt es Ihnen, eine oder mehrere `Strategien` zu benennen und zu definieren und eine Standardstrategie auszuwählen.
+Die Syntax lautet wie folgt:
+
+```Java
+Strategien {
+  <strategyName1> : "cronexpression1"
+  <strategyName2> : "cronexpression2"
+  ...
+  default = everyChange
+  ...
+}
+```
+
+Der "Standard"-Parameter weist eine Strategie zu, die zu verwenden ist, wenn eine solche nicht im Abschnitt "items" unten angegeben ist.
+Der "Standard"-Parameter kann im Abschnitt "Strategien" weggelassen werden, aber nur, wenn in jeder Zeile des Abschnitts "items" eine Strategie angegeben ist.
+Wenn der "Strategie"-Teil der "Item"-Liste im "Items"-Abschnitt weggelassen wird, wird die im "Strategien"-Abschnitt angegebene "Standard"-Strategie angewendet.
+
+##### Vordefinierte Strategien
+
+Die folgenden Strategien sind intern definiert und können anstelle von `StrategyName` oben verwendet werden:
+
+- `everyChange`: Persistenz des Zustandes von item, wenn sich sein Zustand geändert hat.
+- `everyUpdate`: Persistenz des Status eines Items immer dann, wenn sein Status aktualisiert wurde, auch wenn er sich nicht geändert hat
+- `RestoreOnStartup`: Laden und Initialisieren des letzten persistenten Zustands des Items beim Start von openHAB (wenn der Zustand des Items undefiniert ist (`UNDEF`)).
+
+##### Cron Persistence-Trigger
+openHAB verwendet [Quarz] (http://www.quartz-scheduler.org/documentation/quartz-2.1.x/quick-start.html) für zeitbezogene Cron-Ereignisse.
+Weitere Informationen finden Sie im [Regel-Artikel]({{{{base}}}/configuration/rules-dsl.html#time-based-trigger).
+
+### Items
+
+Dieser Abschnitt definiert, welche Items mit welcher Strategie persistiert werden sollen.
+Die Syntax lautet wie folgt:
+
+````Java
+items {
+    <Postenliste1> [-> "<alias1>"] : [Strategie = <Strategie1>, <Strategie2>, ...]
+    <Postenliste2> [-> "<Alias2>"] : [Strategie = <StrategieX>, <StrategieY>, ...] : [Strategie = <StrategieX>, <StrategieY>, ...]
+    ...
+
+}
+```
+
+wobei `<itemlist>` eine durch Komma getrennte Liste ist, die aus einer oder mehreren der folgenden Optionen besteht:
+
+- `*" - diese Zeile sollte für alle item im System gelten
+- `<itemName>` ein einzelnes Item, das durch seinen Namen identifiziert wird. Dieses Item kann ein Gruppen-Item sein.  Beachten Sie jedoch, dass nur der Gruppenwert persistiert wird.  Der Wert der einzelnen Gruppenmitglieder wird bei dieser Option nicht persistent bleiben.
+- `<groupName>*" - alle Mitglieder dieser Gruppe werden persistiert, aber nicht die Gruppe selbst. Wenn keine Strategien angegeben sind, werden die im ersten Abschnitt angegebenen Standardstrategien angewendet.  Optional kann ein Alias angegeben werden, wenn der Persistenzdienst besondere Namen erfordert (z.B. eine Tabelle, die in einer Datenbank verwendet werden soll, eine Feed-ID für einen IoT-Dienst usw.).
+Beachten Sie, dass * in diesem Zusammenhang KEIN Platzhalterzeichen ist.
+
+Der untenstehende Beispielabschnitt "Items" nutzt einen "Standard"-Eintrag im Abschnitt "Strategien" aus.
+Angenommen, der Abschnitt `Strategien` enthält die Zeile:
+
+```Java
+  Standard = everyChange
+```
+
+dann den folgenden Abschnitt,
+
+````Java
+items {
+    GF_Halle_Licht
+}
+```
+
+bewirkt, dass der Zustand von `GF_Hall_Light` bei jeder Änderung persistiert wird.
+
+Unten finden Sie eine vollständige Beispielkonfigurationsdatei für Persistence:
+
+```java
+// Persistenzstrategien haben einen Namen und eine Definition und sind im Abschnitt "Items" aufgeführt
+Strategien {
+        everyHour : "0 0 * * * * ?"
+        everyDay : "0 0 0 0 * * * ?"
+
+      
+
+Übersetzt mit www.DeepL.com/Translator (kostenlose Version)
