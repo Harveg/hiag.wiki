@@ -1,36 +1,35 @@
-Technische Dokumentation
-Grundlagen / Basics / Allgemeines
+# Technische Dokumentation
+## Grundlagen / Basics / Allgemeines
 
-    Basics: Git Branching-Model
-    Basics: Einführen von neuen Entitäten
-    Basics: REST-Schnittstellen
-    Basics: Daten Persistierung
+Basics: [Aufbau digital production Platform](https://github.com/Harveg/hiag/wiki/Aufbau-digital-production-Platform)
+Basics: [REST API Schnittstelle](https://github.com/Harveg/hiag/wiki/REST-API-Schnittstelle)
+Basics: [Daten Persistierung](https://github.com/Harveg/hiag/wiki/Daten-Persistierung)
 
-Testing / Error-Reporting
+## Testing / Error-Reporting
 
-    Testing: Fehlersuche aufgrund produktiver- oder Test-Daten
-    Testing: Test der ReportEngine oder Berichtsvorlagen
-    Testing: Manual Test Cases
+Testing: Fehlersuche aufgrund produktiver- oder Test-Daten
+Testing: Test der ReportEngine oder Berichtsvorlagen
+Testing: Manual Test Cases
 
-Betrieb
+## Betrieb
 
-    Betrieb: Import-von-initialien-Daten
-    Betrieb: Anfügen eines zusätzlichen Mandanten
+Betrieb: Import-von-initialien-Daten
+Betrieb: Anfügen eines zusätzlichen Mandanten
 
-_Server-Komponente (Bicht verfügbar)_
+## _Server-Komponente (Nicht verfügbar)_
 
-_GitHub Projekt: Server Komponente_
+## _GitHub Projekt: Server Komponente_
 
-    _Server: Entwicklungs-Setup_
-    _Server: Cloud-Setup_
-    _Allgemein Cloud-Fundry_
+_Server: Entwicklungs-Setup_
+_Server: Cloud-Setup_
+_Allgemein Cloud-Fundry_
 
-Client-Komponenten (Open-Hab)
+## Client-Komponenten (Open-Hab)
 
 
-GitHub Projekt: Client-Core
+## GitHub Projekt: Client-Core
 
-    Client: Entwicklungs-Setup
+Client: Entwicklungs-Setup
     
 
 Weitere technische Komponenten und Projekte
