@@ -2,7 +2,7 @@
 
 ## Grundlagen / Basics / Allgemeines
 
-* Basics: [Aufbau digital production Platform](https://github.com/Harveg/hiag/wiki/Aufbau-digital-production-Platform)
+* Basics: [Aufbau digital production Platform](https://github.com/Harveg/hiag/wiki/Aufbau)
 * Basics: [REST API Schnittstelle](https://github.com/Harveg/hiag/wiki/REST-API-Schnittstelle)
 * Basics: [Daten Persistierung](https://github.com/Harveg/hiag/wiki/Daten-Persistierung)
 * Basics: [Panel / Dashboard](https://github.com/Harveg/hiag/wiki/Panel---Dashboard)
