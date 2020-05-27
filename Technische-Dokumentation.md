@@ -15,7 +15,8 @@
 ## Betrieb
 
 * Betrieb: Import-von-initialien-Daten
-* Betrieb: Anfügen eines zusätzlichen Mandanten
+* Betrieb: Einbinden eines zusätzlichen Sensors
+* Betrieb: Backup der digitalproduction Plattform
 
 ## _Server-Komponente (Nicht verfügbar)_
 
@@ -25,12 +26,13 @@
 * _Server: Cloud-Setup_
 * _Allgemein Cloud-Fundry_
 
-## Client-Komponenten (Open-Hab)
+## Zusätzliche Komponenten (https://github.com/Harveg/hiag/)
 
 
-## GitHub Projekt: Client-Core
 
-Client: Entwicklungs-Setup
+## GitHub Projekt: (https://github.com/Harveg/digitalproduction/
+
+* Client: Entwicklungs-Setup
     
 
 Weitere technische Komponenten und Projekte
