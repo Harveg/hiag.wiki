@@ -70,5 +70,3 @@ Die REST-API unterstützt auch Server-Push-Abonnements mit Änderungsbenachricht
 
 Eine letzte Bemerkung - wenn auf die REST-API von openHAB von einer anderen Domain aus zugegriffen wird, kann der folgende Fehler auftreten: Auf der angeforderten Ressource ist kein 'Access-Control-Allow-Origin'-Header vorhanden](https://community.openhab.org/t/cors-problem-at-rest-api/3712/10). 
 In diesem Fall kann es notwendig sein, die Zeile `org.eclipse.smarthome.cors:enable=true` in der Datei `services/runtime.cfg` hinzuzufügen.
-
-Übersetzt mit www.DeepL.com/Translator (kostenlose Version)
