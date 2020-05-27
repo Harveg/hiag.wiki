@@ -1,4 +1,4 @@
-# Technische Dokumentation
+
 ## Grundlagen / Basics / Allgemeines
 
 * Basics: [Aufbau digital production Platform](https://github.com/Harveg/hiag/wiki/Aufbau-digital-production-Platform)
