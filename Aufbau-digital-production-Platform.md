@@ -5,7 +5,7 @@ Die Kommunikation im dezentralen Modus (Platform <-> Senoren /aktoren) folgt üb
 
 https://gist.github.com/christofluethi/1be3b5e6b9010a4d4bdcf2a892fedb47
 
-Sofern die Platform Zentral eingesetzt wird muss die Netzwerkinfrastruktur entsprechend in den Räumen ausgebaut werden und die Einbindung in das Netzwerkes gemäss der nachfolgender Beschreibung erfolgen:
+Sofern die Plattform Zentral eingesetzt wird muss die Netzwerkinfrastruktur entsprechend in den Räumen ausgebaut werden und die Einbindung in das Netzwerkes gemäss der nachfolgender Beschreibung erfolgen:
 
 
 ### Logischer Layer
