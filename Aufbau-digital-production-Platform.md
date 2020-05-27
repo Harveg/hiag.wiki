@@ -1,4 +1,4 @@
-Die lokale Platform "digitalproduction" basiert auf dem open-Hub Projekt und wurde für den Einsatz in der Bewirtschaftung von Gewächsräumen optimiert. Es ist möglich die Schaltzentrale zentral in dem Betriebsnetzwerk zu betreiben oder auch dezentral im Gewächsraum zu Platzieren.
+Die lokale (client) Plattform "digitalproduction" basiert auf dem open-Hub Projekt und wurde für den Einsatz in der Bewirtschaftung von Gewächsräumen optimiert. Es ist möglich die Schaltzentrale zentral in dem Betriebsnetzwerk zu betreiben oder auch dezentral im Gewächsraum zu Platzieren.
 
 Für den dezentralen Einsatz empfiehlt sich folgende Konfiguration der Netzwerkeinstellungen:
 Die Kommunikation im dezentralen Modus (Platform <-> Senoren /aktoren) folgt über wifi ausser für die Liftsteuerung & Mainboard welche direkt mit dem Raspberry verbunden sind (serial bus) . Hierfür wird auf dem Raspberry ein Wifi 2.4 Ghz Netzwerk für die oben beschriebenen Broadcast adressen eingerichtet. Wenn mehrere Roboter eingesetzt werden, wird ein mesh wifi eingerichtet. 
