@@ -9,7 +9,7 @@
 ## Testing / Error-Reporting
 
 * Testing: Fehlersuche aufgrund produktiver- oder Test-Daten
-* Testing: Test der ReportEngine oder Berichtsvorlagen
+* Testing: Auslesen der Logs und Fehlersuche
 * Testing: Manual Test Cases
 
 ## Betrieb
