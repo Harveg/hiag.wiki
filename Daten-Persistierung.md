@@ -89,6 +89,7 @@ Beachten Sie, dass * in diesem Zusammenhang KEIN Platzhalterzeichen ist.
 Der untenstehende Beispielabschnitt "Items" nutzt einen "Standard"-Eintrag im Abschnitt "Strategien" aus.
 Angenommen, der Abschnitt `Strategien` enthält die Zeile:
 
+`
 ```Java
   Standard = everyChange
 ```
@@ -110,7 +111,7 @@ Unten finden Sie eine vollständige Beispielkonfigurationsdatei für Persistence
 Strategien {
         everyHour : "0 0 * * * * ?"
         everyDay : "0 0 0 0 * * * ?"
-'
+`
 
 ## Default configuration:
 `
