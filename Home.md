@@ -29,7 +29,7 @@
 
 ## Zusätzliche Komponenten (https://github.com/Harveg/hiag/)
 
-
+* [Auslesen von Parameter über python script](https://notebooks.azure.com/Nevel/projects/harveg-public)
 
 ## GitHub Projekt: (https://github.com/Harveg/digitalproduction/
 
