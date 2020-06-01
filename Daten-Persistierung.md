@@ -93,9 +93,8 @@ Items {
         Temperature*, Weather* : strategy = everyHour
 }
 
-## Standart-Konfiguration:
+## Standart-Konfiguration: Folgende Konfiguration als Influxdb.persist im Verzeichnis Persistente ablegen
 ***
-
 
 `// persistence strategies have a name and definition and are referred to in the "Items" section
 
@@ -138,5 +137,4 @@ Items {
         // additionally, persist all shelly things by every change            
 
         Shelly*, Notifications_Active: strategy = everyChange
-}
-`
+}`
