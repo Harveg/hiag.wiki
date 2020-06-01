@@ -110,6 +110,7 @@ Unten finden Sie eine vollständige Beispielkonfigurationsdatei für Persistence
 Strategien {
         everyHour : "0 0 * * * * ?"
         everyDay : "0 0 0 0 * * * ?"
+'
 
 ## Default configuration:
 `
