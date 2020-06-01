@@ -39,19 +39,6 @@ Persistenz kann auch durch ein zeitbezogenes Ereignis ausgelöst werden (siehe C
 Dieser Abschnitt erlaubt es Ihnen, eine oder mehrere `Strategien` zu benennen und zu definieren und eine Standardstrategie auszuwählen.
 Die Syntax lautet wie folgt:
 
-```Java
-Strategien {
-  <strategyName1> : "cronexpression1"
-  <strategyName2> : "cronexpression2"
-  ...
-  default = everyChange
-  ...
-}
-```
-
-Der "Standard"-Parameter weist eine Strategie zu, die zu verwenden ist, wenn eine solche nicht im Abschnitt "items" unten angegeben ist.
-Der "Standard"-Parameter kann im Abschnitt "Strategien" weggelassen werden, aber nur, wenn in jeder Zeile des Abschnitts "items" eine Strategie angegeben ist.
-Wenn der "Strategie"-Teil der "Item"-Liste im "Items"-Abschnitt weggelassen wird, wird die im "Strategien"-Abschnitt angegebene "Standard"-Strategie angewendet.
 
 ##### Vordefinierte Strategien
 
@@ -70,14 +57,6 @@ Weitere Informationen finden Sie im [Regel-Artikel]({{{{base}}}/configuration/ru
 Dieser Abschnitt definiert, welche Items mit welcher Strategie persistiert werden sollen.
 Die Syntax lautet wie folgt:
 
-````Java
-items {
-    <Postenliste1> [-> "<alias1>"] : [Strategie = <Strategie1>, <Strategie2>, ...]
-    <Postenliste2> [-> "<Alias2>"] : [Strategie = <StrategieX>, <StrategieY>, ...] : [Strategie = <StrategieX>, <StrategieY>, ...]
-    ...
-
-}
-```
 
 wobei `<itemlist>` eine durch Komma getrennte Liste ist, die aus einer oder mehreren der folgenden Optionen besteht:
 
