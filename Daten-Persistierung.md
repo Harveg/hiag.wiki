@@ -89,33 +89,36 @@ Beachten Sie, dass * in diesem Zusammenhang KEIN Platzhalterzeichen ist.
 Der untenstehende Beispielabschnitt "Items" nutzt einen "Standard"-Eintrag im Abschnitt "Strategien" aus.
 Angenommen, der Abschnitt `Strategien` enthält die Zeile:
 
-`
-```Java
-  Standard = everyChange
-```
 
-dann den folgenden Abschnitt,
+## Unten finden Sie eine vollständige Beispielkonfigurationsdatei für Persistence:
 
-````Java
-items {
-    GF_Halle_Licht
-}
-```
-
-bewirkt, dass der Zustand von `GF_Hall_Light` bei jeder Änderung persistiert wird.
-
-Unten finden Sie eine vollständige Beispielkonfigurationsdatei für Persistence:
-
-```java
-// Persistenzstrategien haben einen Namen und eine Definition und sind im Abschnitt "Items" aufgeführt
-Strategien {
-        everyHour : "0 0 * * * * ?"
-        everyDay : "0 0 0 0 * * * ?"
-`
-
-## Default configuration:
-`
 // persistence strategies have a name and definition and are referred to in the "Items" section
+Strategies {
+        everyHour : "0 0 * * * ?"
+        everyDay  : "0 0 0 * * ?"
+
+        // if no strategy is specified for an Item entry below, the default list will be used
+       default = everyChange
+}
+
+/*
+ * Each line in this section defines for which Item(s) which strategy(ies) should be applied.
+ * You can list single items, use "*" for all items or "groupitem*" for all members of a group
+ * Item (excl. the group Item itself).
+ */
+Items {
+        // persist the Item state of Heating_Mode and Notifications_Active on every change and restore them from the db at startup
+        Heating_Mode, Notifications_Active: strategy = everyChange, restoreOnStartup
+
+        // additionally, persist all temperature and weather values every hour
+        Temperature*, Weather* : strategy = everyHour
+}
+
+## Standart-Konfiguration:
+***
+
+
+`// persistence strategies have a name and definition and are referred to in the "Items" section
 
 Strategies {
 
