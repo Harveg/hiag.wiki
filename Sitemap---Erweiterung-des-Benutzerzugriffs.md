@@ -11,7 +11,6 @@ Die openHAB-Laufzeit-Distribution wird mit einem Demo-Konfigurationspaket gelief
 Das folgende Beispiel veranschaulicht, wie eine typische Sitemap-Definition aussehen könnte:
 
 `sitemap demo label="My home automation" {
-
     Frame label="Date" {
 
         Text item=Date
