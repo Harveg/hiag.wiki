@@ -137,4 +137,5 @@ Items {
         // additionally, persist all shelly things by every change            
 
         Shelly*, Notifications_Active: strategy = everyChange
+        Notification*, Notifications_Active: strategy = everyChange
 }`
