@@ -128,16 +128,17 @@ Strategies {
 
 Items {
 
-        // persist the Item state of Heating_Mode and Notifications_Active on every change and restore them from the db at startup
+    // persist the Item state of Actors and Notifications_Active on every change and restore them from the db at startup
+    Light*, Notifications_Active: strategy = everyChange, restoreOnStartup
+    Fan*, Notifications_Active: strategy = everyChange, restoreOnStartup
 
-        Light*, Notifications_Active: strategy = everyChange, restoreOnStartup
-
-        Fan*, Notifications_Active: strategy = everyChange, restoreOnStartup
+    LOTNR*, Notifications_Active: strategy = everyChange, restoreOnStartup
 
 
 
-        // additionally, persist all shelly things by every change            
+    // additionally, persist all shelly things by every change
 
-        Shelly*, Notifications_Active: strategy = everyChange
-        Notification*, Notifications_Active: strategy = everyChange
-}`
+   Shelly*, Notifications_Active: strategy = everyChange
+
+   
+}
