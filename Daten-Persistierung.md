@@ -23,8 +23,10 @@ Stellen Sie sicher, dass Sie Ihre Wahl speichern, sobald Sie Ihren Standard-Dien
 
 Anhand der folgenden Informationen können Sie feststellen, welche Zustände von Item persistent sind, wann sie persistent sind und wo sie gespeichert sind.
 
-Persistenzstrategien werden in einer Datei namens `<persistenceservice>.persist` konfiguriert, die in `$OPENHAB_CONF/persistence` gespeichert ist.
- Das passiert in der Datei influxdb.cfg:
+Persistenzstrategien werden in einer Datei namens `influxdb.persist` konfiguriert, die in `/etc/openhab2/persistence/` gespeichert ist.
+```sudo nano /etc/openhab2/persistence/influxdb.persist```
+
+Konfiguration der Influxdb wird in der Datei influxdb.cfg vorgenommen:
 
 ```sudo vim /etc/openhab2/services/influxdb.cfg```
 
