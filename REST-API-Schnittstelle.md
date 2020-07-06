@@ -70,3 +70,16 @@ Die REST-API unterstützt auch Server-Push-Abonnements mit Änderungsbenachricht
 
 Eine letzte Bemerkung - wenn auf die REST-API von openHAB von einer anderen Domain aus zugegriffen wird, kann der folgende Fehler auftreten: Auf der angeforderten Ressource ist kein 'Access-Control-Allow-Origin'-Header vorhanden](https://community.openhab.org/t/cors-problem-at-rest-api/3712/10). 
 In diesem Fall kann es notwendig sein, die Zeile `org.eclipse.smarthome.cors:enable=true` in der Datei `services/runtime.cfg` hinzuzufügen.
+
+## Exec Binding
+Dieses binding integriert die Möglichkeit, beliebige Shell-Befehle auszuführen.
+
+Unterstützte Dinge
+Gegenwärtig unterstützt das binding einen einzigen Typ von Thing, nämlich den Befehl Thing welcher wie folgt aussieht:
+/usr/bin/python3@@/etc/openhab2/scripts/API.py@@%2$s
+
+Konfiguration des Binding
+Aus Sicherheitsgründen müssen alle Befehle auf der Whitelist geführt werden. Erlaubte Befehle müssen der Datei misc/exec.whitelist im Konfigurationsverzeichnis hinzugefügt werden. Jeder Befehl muss in einer eigenen Zeile stehen.
+* intervall: Ein Intervall, in Sekunden, in dem der Befehl wiederholt ausgeführt wird. Die Standardeinstellung ist 60 Sekunden, die auf 0 gesetzt wird, um eine automatische Wiederholung zu vermeiden.
+* timeout: Ein Time-out, in Sekunden, die Ausführung des Befehls, und schliesslich ein Time-out
+* autorun: Ein boolescher Parameter, der bewirkt, dass der Befehl jedes Mal sofort ausgeführt wird, wenn dem Eingangskanal ein anderer thing-Befehl gesendet wird. Wenn Sie Autorun wählen, möchten Sie vielleicht auch Intervall=0 setzen. Beachten Sie, dass das erneute Senden desselben Befehls keine Ausführung auslöst.
