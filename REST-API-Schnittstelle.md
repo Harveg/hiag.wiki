@@ -50,7 +50,10 @@ curl "http://{openHAB_IP}:8080/rest/Ereignisse?topics=smarthome/Dinge/{thingUID}
 curl "http://{openHAB_IP}:8080/rest/events?topics=smarthome/channels/{channelUID}/getriggert".
 ```
 
-Die obigen Befehle wurden zur Veranschaulichung aus der REST-API-Dokumentation kopiert. 
+
+
+***
+
 
 ## REST-API-Dokumentation
 
