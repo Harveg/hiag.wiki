@@ -75,8 +75,6 @@ In diesem Fall kann es notwendig sein, die Zeile `org.eclipse.smarthome.cors:ena
 
 ## Exec Binding
 Dieses binding integriert die Möglichkeit, beliebige Shell-Befehle auszuführen.
-
-Unterstützte Dinge
 Gegenwärtig unterstützt das binding einen einzigen Typ von Thing, nämlich den Befehl Thing welcher wie folgt aussieht:
 /usr/bin/python3@@/etc/openhab2/scripts/API.py@@%2$s
 
