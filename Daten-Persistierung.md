@@ -116,7 +116,7 @@ Strategies {
 
 
 
-/*
+`/*
 
  * Each line in this section defines for which Item(s) which strategy(ies) should be applied.
 
@@ -141,4 +141,4 @@ Items {
    Shelly*, Notifications_Active: strategy = everyChange
 
    
-}
+}`
