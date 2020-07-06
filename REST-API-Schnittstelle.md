@@ -48,9 +48,8 @@ curl "http://{openHAB_IP}:8080/rest/Ereignisse?topics=smarthome/Dinge/{thingUID}
 
 // ChannelTriggeredEvent - Ein Kanal wurde ausgelöst.
 curl "http://{openHAB_IP}:8080/rest/events?topics=smarthome/channels/{channelUID}/getriggert".
-```
+````
 
-``
 
 ***
 
