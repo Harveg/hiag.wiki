@@ -20,7 +20,7 @@ Verfügbare IP-Range pro IPV4 Netzwerk: 254
 IPv4-Adresse
 * Adresse 0 (1):              Router         (Client)
 * Adressen 1-9 (9):           Reserve        (Wifi Acces Points) 
-* Adressen 10-99 (90):        Aktoren        (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung)
+* Adressen 10-99 (90):        Aktoren        (Beleuchtungs-Relais, Klima-Steuerung)
 * Adressen 100-150 (50):      Sensoren       (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras)
 * Adressen 250-255 (5):       digitalproduction Platform          (Raspberry Pi) 
 
