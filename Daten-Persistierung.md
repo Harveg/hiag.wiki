@@ -98,7 +98,7 @@ Items {
 ## Standart-Konfiguration: Folgende Konfiguration als Influxdb.persist im Verzeichnis Persistente ablegen
 ***
 
-`// persistence strategies have a name and definition and are referred to in the "Items" section
+``// persistence strategies have a name and definition and are referred to in the "Items" section
 
 Strategies {
 
@@ -141,4 +141,4 @@ Items {
    Shelly*, Notifications_Active: strategy = everyChange
 
    
-}`
+}``
