@@ -98,7 +98,7 @@ Items {
 ## Standart-Konfiguration: Folgende Konfiguration als Influxdb.persist im Verzeichnis Persistente ablegen
 ***
 
-``// persistence strategies have a name and definition and are referred to in the "Items" section
+`// persistence strategies have a name and definition and are referred to in the "Items" section
 
 Strategies {
 
@@ -111,13 +111,8 @@ Strategies {
         // if no strategy is specified for an Item entry below, the default list will be used
 
        default = everyChange
-
 }
-
-
-
-`/*
-
+/*
  * Each line in this section defines for which Item(s) which strategy(ies) should be applied.
 
  * You can list single items, use "*" for all items or "groupitem*" for all members of a group
@@ -134,11 +129,6 @@ Items {
 
     LOTNR*, Notifications_Active: strategy = everyChange, restoreOnStartup
 
-
-
     // additionally, persist all shelly things by every change
-
-   Shelly*, Notifications_Active: strategy = everyChange
-
-   
-}``
+    Shelly*, Notifications_Active: strategy = everyChange
+}`
