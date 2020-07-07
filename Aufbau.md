@@ -1,11 +1,13 @@
 # Aufbau digital production Platform
-Die lokale (client) Plattform "digitalproduction" basiert auf dem open-Hub Projekt und wurde für den Einsatz in der Bewirtschaftung von Gewächsräumen optimiert. Es ist möglich die Schaltzentrale zentral in dem Betriebsnetzwerk zu betreiben oder auch dezentral im Gewächsraum zu Platzieren.
+Die lokale (client) Plattform "digitalproduction" basiert auf dem [openHabian](https://github.com/openhab/openhabian) Projekt und wurde für den Einsatz in der Bewirtschaftung von Gewächsräumen optimiert. Es ist möglich diesen Controller zentral in einem Betriebsnetzwerk zu betreiben oder auch dezentral im Gewächsraum zu platzieren und als Acces Point für alle Sensoren/ Aktoren zu konfigurieren.
 
+## Dezentraler Einsatz
 Für den dezentralen Einsatz empfiehlt sich folgende Konfiguration der Netzwerkeinstellungen:
-Die Kommunikation im dezentralen Modus (Platform <-> Senoren /aktoren) folgt über wifi ausser für die Liftsteuerung & Mainboard welche direkt mit dem Raspberry verbunden sind (serial bus) . Hierfür wird auf dem Raspberry ein Wifi 2.4 Ghz Netzwerk für die oben beschriebenen Broadcast adressen eingerichtet. Wenn mehrere Roboter eingesetzt werden, wird ein mesh wifi eingerichtet. 
+Die Kommunikation im dezentralen Modus (Platform <-> Senoren /aktoren) folgt über wifi ausser für die Liftsteuerung welche direkt mit dem Raspberry verbunden sind (Modbus) . Hierfür wird auf dem Raspberry ein Wifi 2.4 Ghz Netzwerk für die oben beschriebenen Broadcast adressen eingerichtet. Wenn mehrere Roboter eingesetzt werden, wird ein mesh wifi eingerichtet. 
 
 https://gist.github.com/christofluethi/1be3b5e6b9010a4d4bdcf2a892fedb47
 
+## Zentraler Einsatz
 Sofern die Plattform Zentral eingesetzt wird muss die Netzwerkinfrastruktur entsprechend in den Räumen ausgebaut werden und die Einbindung in das Netzwerkes gemäss der nachfolgender Beschreibung erfolgen:
 
 
@@ -15,14 +17,14 @@ Hierzu sollte die Gerätenamen alle auf XXX.local enden. Zusätzliche Infos für
 
 ### Physikalischer Layer
 Verfügbare IP-Range pro IPV4 Netzwerk: 254
-Broadcast-Adresse
-* Adresse 0 (1):                    Router         (Client)
-* Adressen 1-4 (4):               Reserve  
-* Adressen 5-24 (20):             Sensoren     (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras) 4 / Roboter
-* Adressen 25-249 (225):         Aktoren         (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung) 45 / Roboter
-* Adressen 250-255 (5):         digitalproduction Platform          (Raspberry Pi) 
+IPv4-Adresse
+* Adresse 0 (1):              Router         (Client)
+* Adressen 1-9 (9):           Reserve        (Wifi Acces Points) 
+* Adressen 10-99 (90):        Aktoren        (Lift-Steuerung, Beleuchtungs-Relais, Klima-Steuerung)
+* Adressen 100-150 (50):      Sensoren       (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras)
+* Adressen 250-255 (5):       digitalproduction Platform          (Raspberry Pi) 
 
-### mDNS-Einbindung
+### mDNS-Einbindung (Entwurf)
 
 Die mDNS-Einbindung ist im Rahmen als MDNSDiscoveryService implementiert. Um die Entwicklung zu erleichtern, müssen Binding-Entwickler lediglich einen MDNSDiscoveryParticipant implementieren. Hier muss der Entwickler nur vier einfache Methoden implementieren:
 
