@@ -1,4 +1,5 @@
-# SPOT (Single point of truth)
+# Technische Dokumentation
+SPOT (Single point of truth)
 
 ## Grundlagen / Basics / Allgemeines
 
