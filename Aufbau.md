@@ -24,6 +24,17 @@ IPv4-Adresse
 * Adressen 100-150 (50):      Sensoren       (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras)
 * Adressen 250-255 (5):       digitalproduction Platform          (Raspberry Pi) 
 
+### Kommuniktaion der Teilnehmer (Client-Server)
+
+Die Verfügbaren Kommunikations Schnitstellen für die digitalproduction Plattform sind:
+1. CoIoT (Coap Tool von Shelly)
+2. MQTT (Mosquitto Broker)
+
+Für die Kommunikation unter den Teilnehmer soll primär die als RESTfull verfügbare CoIoT Schnitstelle von Shelly verwendet werden. Diese ist mächtiger, da neben Publish  und Subscribe auch request, response und get hat. Diese Möglichkeiten führen zu grösserer Flexibilität und auch einem tieferen Batterieverbrauch bei den Batterie betriebenen Geräte. Als Beschrieb zur CoAP Schnitstelle ist folgender Artikel interessant [Heisse RESTful mit CoAP](https://www.heise.de/developer/artikel/RESTful-mit-CoAP-3251225.html)
+Shelly vewendet eine eigete Version des CoAP Protokoll sogenannt CoIoT [Shelly CoIoT V1](https://shelly-api-docs.shelly.cloud/images/CoIoT%20for%20Shelly%20devices%20(rev%201.0)%20.pdf)
+
+In Fällen wo CoIoT nicht verfügbar ist wird der Mosquitto MQTT Broker verwendet und die Geräte können als MQTT-Think (MQTT Binding) hinzugefügt werden.
+
 ### mDNS-Einbindung (Entwurf)
 
 Die mDNS-Einbindung ist im Rahmen als MDNSDiscoveryService implementiert. Um die Entwicklung zu erleichtern, müssen Binding-Entwickler lediglich einen MDNSDiscoveryParticipant implementieren. Hier muss der Entwickler nur vier einfache Methoden implementieren:
