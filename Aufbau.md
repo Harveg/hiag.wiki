@@ -37,7 +37,7 @@ In Fällen wo CoIoT nicht verfügbar ist wird der Mosquitto MQTT Broker verwende
 
 ### mDNS-Einbindung (Entwurf)
 
-Mittels mDns werden die Teilnehmer im lokalen Netzwerk sichtbar gemacht und können so entdeckt werden. Dies ist seit der Einführung von Apple Bonjour Druckertreiber eine stark verbreiteter Standart für die Einrichtung verschiedener Netzwerkdienste. (Sonos, Drucker Shelly etc..)
+Mittels mDns werden die Teilnehmer im lokalen Netzwerk sichtbar gemacht und können so entdeckt werden. Dies ist seit der Einführung von Apples Bonjour Druckertreiber eine stark verbreiteter Standart für die Einrichtung verschiedener Netzwerkdienste. (Sonos, Drucker Shelly etc..)
 Dies funktioniert nur im Netzwerk mit selber Broadcast Adresse. Ein Routing in eine andere Broadcast Adresse ist nur bedingt möglich.
 Die mDNS-Einbindung ist im Rahmen als MDNSDiscoveryService implementiert. Um die Entwicklung zu erleichtern, müssen Binding-Entwickler lediglich einen MDNSDiscoveryParticipant implementieren. Hier muss der Entwickler nur vier einfache Methoden implementieren:
 
