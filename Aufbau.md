@@ -22,7 +22,7 @@ IPv4-Adresse
 * Adressen 2-9 (8):           Reserve        (Wifi Acces Points) 
 * Adressen 10-99 (90):        Aktoren        (Beleuchtungs-Relais, Klima-Steuerung)
 * Adressen 100-150 (50):      Sensoren       (Temperaturfühler, Schalter, Feuchtigkeitssensor, Kameras)
-* Adressen 250-255 (5):       digitalproduction Platform          (Raspberry Pi) 
+* Adressen 250-254 (5):       digitalproduction Platform          (Raspberry Pi) 
 
 ### Kommuniktaion der Teilnehmer (Client-Server)
 
