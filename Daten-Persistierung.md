@@ -28,7 +28,7 @@ Persistenzstrategien werden in einer Datei namens `influxdb.persist` konfigurier
 
 Konfiguration der Influxdb wird in der Datei influxdb.cfg vorgenommen:
 
-```sudo vim /etc/openhab2/services/influxdb.cfg```
+```sudo nano /etc/openhab2/services/influxdb.cfg```
 
 
 ### Persistenz-Trigger
@@ -96,39 +96,32 @@ Items {
 }
 
 ## Standart-Konfiguration: Folgende Konfiguration als Influxdb.persist im Verzeichnis Persistente ablegen
-***
 
-`// persistence strategies have a name and definition and are referred to in the "Items" section
 
-Strategies {
+> // persistence strategies have a name and definition and are referred to in the "Items" section
 
-        everyHour : "0 0 * * * ?"
+> Strategies {
 
-        everyDay  : "0 0 0 * * ?"
+>     everyHour : "0 0 * * * ?"
 
-        //restoreOnStartup = initialize last value at startup
+>     everyDay  : "0 0 0 * * ?"
 
-        // if no strategy is specified for an Item entry below, the default list will be used
+>     //restoreOnStartup = initialize last value at startup
 
-       default = everyChange
-}
-/*
- * Each line in this section defines for which Item(s) which strategy(ies) should be applied.
+>     // if no strategy is specified for an Item entry below, the default list will be used
 
- * You can list single items, use "*" for all items or "groupitem*" for all members of a group
+>     default = everyChange
+> } 
 
- * Item (excl. the group Item itself).
+> Items {
 
- */
+>     notifications_active* : strategy = everyChange, restoreOnStartup
 
-Items {
+>     lot_nr*               : strategy = everyChange, restoreOnStartup
 
-    // persist the Item state of Actors and Notifications_Active on every change and restore them from the db at startup
-    Light*, Notifications_Active: strategy = everyChange, restoreOnStartup
-    Fan*, Notifications_Active: strategy = everyChange, restoreOnStartup
+>     lot_nr_timestamp*     : strategy = everyChange, restoreOnStartup
 
-    LOTNR*, Notifications_Active: strategy = everyChange, restoreOnStartup
 
-    // additionally, persist all shelly things by every change
-    Shelly*, Notifications_Active: strategy = everyChange
-}`
+> // default persist all shelly items every change
+
+> }
