@@ -1,5 +1,6 @@
-Das Dashboard dient zur  visuallisierung aller Daten rund um die Produktion und zur Analyse von Ereignissen.
-Alle zuvor persistierten Items können in einem Panel mit einer Query Abfrage angezeigt werden. Hierfür ist es wichtig die Persisiterung zuvor korrekt zu konfiguruieren siehe [Daten Persistierung](https://github.com/Harveg/hiag/wiki/Daten-Persistierung)
+Das Dashboard dient zur Visuallisierung aller Daten rund um die Produktion und zur Analyse von Ereignissen. 
+Alle zuvor persistierten Items können in einem Panel mit einer Query Abfrage angezeigt werden. Hierfür ist es wichtig die Persisiterung zuvor korrekt zu konfigurieren siehe [Daten Persistierung](https://github.com/Harveg/hiag/wiki/Daten-Persistierung) Prozess: Item --> Persistierung Y/N --> InfluxDB --> Grafana Query Abfrage
+Neben den Daten welche zuvor persistiert wurden, können auch weitere Daten mittels  [InfluxCB client](https://github.com/influxdata/influxdb-python) direkt in die Datenbank abgelegt werden. Hierfür wird eine zusätzlicher Dienst auf dem Gerät wo sich die Daten befinden benötigt, welcher das Auslesen und verarbeiten der Rohdaten übernimmt. Dieser Dienst wurde im gesonderten repositorie [hiag_watchdog_win](https://github.com/Davideee/hiag_watchdog_win) dokumentiert.
 
 ## Grafana Datasource einrichten
 Wenn Grafana installiert ist und läuft muss eine InfluxDb Datasource eingerichtet werden um Zugriff auf auf unsere digital-production Daten zu erhalten. Dazu müssen wir eine neue Datasource für InfluxDB anlegen. Dazu klickt man auf das Grafana Logo und dann auf “Datasources”.
@@ -26,6 +27,8 @@ Die Abfrage- und Aggregierungsmethoden in InfluxDB sind sehr komplex und werden 
 
 ## Auswertungszeiträume
 In der Dashboard Ansicht sieht man ganz oben rechts den aktuellen Auswertungszeitraum(z.B. “last 3 hours”). Durch einen Click darauf öffnet sich ein Auswahlmenü. Hier kann man z.B. direkt die letzten 30 Tage als Zeitraum wählen. 
+Die Zeitzone entspricht UTC, da für alle Daten Quellen (Rohdaten) die selbe Zeitzone definiert werden muss, sind Änderungen der Zeitzone im Grafana Dashboard zu vermeiden. 
+Die Aktualisierung des Dashboards kann oben rechts (neben refresh button) festgelegt werden. Standartmässig 15min
 
 ## Alerts einrichten
 
