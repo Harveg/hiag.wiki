@@ -2,7 +2,7 @@
 
 ### Das Hauptmenü
 
-Das Hauptmenü ist die Startseite von HABPanel. Es enthält Kacheln, die mit den Dashboards des Panels verlinkt sind, und ein Symbol zum Umschalten zwischen dem Ausführungsmodus und dem Bearbeitungsmodus (falls verfügbar).
+Das Hauptmenü ist die Startseite von HABPanel. Es enthält Kacheln, die mit den UI des Panels verlinkt sind, und ein Symbol zum Umschalten zwischen dem Ausführungsmodus und dem Bearbeitungsmodus (falls verfügbar).
 
 Hauptmenü - Ausführungsmodus
 
@@ -12,7 +12,7 @@ Hauptmenü - Bearbeitungsmodus
 
 Wenn Sie sich im Bearbeitungsmodus befinden, sind mehrere Funktionen verfügbar:
 
-* Fügen Sie ein neues leeres Dashboard mit dem Link Neues Dashboard hinzufügen hinzu;
+* Fügen Sie ein neues leeres UI mit dem Link Neues Dashboard hinzufügen hinzu;
 * Gehen Sie zum Einstellungsbildschirm (z.B. um vom lokalen Speicher zu einer server-verwalteten Panel-Konfiguration zu wechseln), indem Sie auf den Link Erweiterte Einstellungen klicken;
 * Stellen Sie die Anzahl der Spalten für das Raster der Hauptmenükacheln mit dem Schieberegler von 1 (Standardeinstellung) bis 6 ein;
 * Ziehen Sie die Pfeilsymbole in der oberen linken Ecke jeder Kachel, um sie zu verschieben;
