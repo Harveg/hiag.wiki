@@ -25,9 +25,9 @@ Dadurch öffnet sich ein Menü. Hier klickt man nun auf “Edit”. Im Tab “Me
 Die Abfrage- und Aggregierungsmethoden in InfluxDB sind sehr komplex und werden hier nicht weiter behandelt.  Standartmässig belassen wir alle voreingestellten Parameter wie sie sind und wählen lediglich die Metrik/Item die wir im Graph sehen möchten aus. Im Beispiel Bild unten ist das die “Carport Temperatur”. Danach speichert man das Dashboard durch einen Click auf die kleine Diskette ganz oben(“save Dashboard”) und gibt dem Dashboard einen Namen (z.B. Temperaturen). In dieses Dashboard kann man dann später auch noch weitere Elemente hinzufügen. Nachdem man das Dashboard gespeichert hat sieht man die Graphen mit den vorhandenen Datenpunketen. Für den Fall dass man allerdings keine Werte/Linien sieht probiert bitte folgendes aus: Editiert den Graphen durch einen Klick auf den Titel und dann “Edit”. Wählt das Tab “Display” aus, setzt für die Einstellung “Null value” den Wert “connected” und speichert das Ganze. Jetzt sollte man einen Wert sehen.
 ![](https://www.homeintelligence.de/wp-content/uploads/2018/03/aussentemperatur.png)
 
-##Filter mit Variablen
+## Filter mit Variablen
 Um die Anzeige der Graphen auf die jeweiligen Räume respektive Batches einzustellen werden sogennante Variablen ergänzt welche als Filter für Räume oder der LOT-NR dienen. Diese Filter Einstellung lässt sich oben Links am Dashboard anpassen und es werden nur die jeweils die Daten der ausgewählten Räume bzw. LOT-NR angezeigt. Um den Filter zurückzusetzen muss ALL gewählt werden. Es ist auch möglich eine Mehrfachauswahl der gewünschten Variablen zu treffen, einfach die Räume resp. LOT-NR nacheinander auswählen.
-**WICHTIG Filter sind nur für die Daten welche zuvor vom Dienst aufbereitet wurden aktiv, die Shellys können nicht gefiltert werden**
+> **WICHTIG: Filter sind nur für die Daten welche zuvor vom Dienst aufbereitet wurden aktiv, die Shellys können nicht gefiltert werden**
 
 ## Auswertungszeiträume
 In der Dashboard Ansicht sieht man ganz oben rechts den aktuellen Auswertungszeitraum(z.B. “last 3 hours”). Durch einen Click darauf öffnet sich ein Auswahlmenü. Hier kann man z.B. direkt die letzten 30 Tage als Zeitraum wählen. 
