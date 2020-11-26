@@ -47,17 +47,17 @@ Wie unter Punkt 8 zu sehen kann global auf einem Dashboard die Zeitspanne für d
 
 Mit einem Minus kann in der Zeit zurückgesprungen und mit einem Plus, die Zeit in die Zukunft bewegt werden:
 
-**BEISPIEL RELATIVE ZEITSPANNE	    VON:	  BIS:**
+**BEISPIEL RELATIVE ZEITSPANNE______VON:_____BIS:**
 
-***
-Letzte 5 Minuten	                  now-5m   	now
-***
-Aktueller Tag	                           now/d	now
-***
-Diese Woche	                           now/w	now
-***
-Letzter Monat	                        now-1M/M	now-1M/M
-***
+
+Letzte 5 Minuten______________________now-5m______now
+
+Aktueller Tag_________________________now/d_______now
+
+Diese Woche__________________________now/w_______now
+
+Letzter Monat________________________now-1M/M____now-1M/M
+
 Außerdem erlaubt das DropDown für die Zeitauswahl auch vordefinierte Zeitspannen. Diese können mit einem einfachen Klick ausgewählt und aktiviert werden.
 
 Für die Definition einer absoluten Zeitspanne, müssen einfach die Felder Von (From) und Bis (To) mit einem Wert gefüllt werden. Durch anklicken eines der beiden Felder öffnet sich ein Fenster für die Auswahl des jeweiligen Datum:
@@ -78,6 +78,11 @@ Die Abfrage- und Aggregierungsmethoden in InfluxDB sind sehr komplex und werden 
 
 ## Filter mit Variablen
 Um die Anzeige der Graphen auf die jeweiligen Räume respektive Batches einzustellen werden sogennante Variablen ergänzt welche als Filter für Räume oder der LOT-NR dienen. Diese Filter Einstellung lässt sich oben Links am Dashboard anpassen und es werden nur die jeweils die Daten der ausgewählten Räume bzw. LOT-NR angezeigt. Um den Filter zurückzusetzen muss ALL gewählt werden. Es ist auch möglich eine Mehrfachauswahl der gewünschten Variablen zu treffen, einfach die Räume resp. LOT-NR nacheinander auswählen.
+Verfügbare Filter:
+
+***
+
+**Room** **LotNr** **measurement_T** **measurement_H**
 > **WICHTIG: Filter sind nur für die Daten welche zuvor vom Dienst aufbereitet wurden aktiv, die Shellys können nicht gefiltert werden**
 
 ## Auswertungszeiträume
