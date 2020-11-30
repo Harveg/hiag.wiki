@@ -89,7 +89,8 @@ Die Aktualisierung des Dashboards kann oben rechts (neben refresh button) festge
 
 In der linken Seitenliste ist unter der Alert list die Anzeige der Alarme eines Dashboards möglich. Die Liste zeigt alle konfigurierten Alarme und deren Status an
 Ein aktiver Alarm wird ausgelöst sobald die Daten aus der Gicom-Datenbank den festgelegten Grenzwert übersteigt un zudem auch eine Verbindung ins Internet besteht. Sollte die Internetverbindung während der Alarmierung unterbrochen sein, so wird auch keine Meldung abgesetzt. Die Meldung wird (sofern der Alarm aktiv) alle 15min erneut abgesetzt. Eine Analyse der Gicom Daten ist nur möglich wenn der Computer die aktuellen Daten korrekt aufzeichnet.
-Wir übernehmen keine Gewährleistung der Alarmierung auf eines beliebigen Anlagenzustandes und haben keine Garantie, dass die Alarme rechtzeitig ausgelöst werden. Der mit den Alarmen überwachte Anlagenzustand soll nicht für personenkritische Zwecke verwendet werden da keine Garantie zu dessen Funktionalität gegeben wird.
+Wir übernehmen keine Gewährleistung der Alarmierung auf eines beliebigen Anlagenzustandes und haben keine Garantie, dass die Alarme rechtzeitig ausgelöst werden. 
+> WICHTIG! Der mit den Alarmen überwachte Anlagenzustand soll nicht für personenkritische Zwecke verwendet werden da keine Garantie zu dessen Funktionalität gegeben wird.
 
 ## Channels einrichten
 https://community.openhab.org/t/tutorial-grafana-rendering-on-raspberry-pi/71777
