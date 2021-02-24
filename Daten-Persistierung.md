@@ -7,7 +7,6 @@ openHAB persistiert Item-Zustände in einer Datenbank, und die meisten gängigen
 Sie können mehr als ein Persistenz-Add-On geladen haben, und jedes davon kann unabhängig konfiguriert werden.  
 Standartmässig ist die rrd4j Datenbank installiert welche alle Items mit Typ Number,Date-Time,Switch,Integer speichert jedoch keine Strings (texte).  
 
-Konfigurationsanweisungen finden Sie in der Dokumentation [available persistence service add-on](/addons/#persistence) für das von Ihnen gewählte Persistenz-Add-on.
 
 ## Standard-Persistenzdienst
 
@@ -65,8 +64,12 @@ Die folgenden Strategien sind intern definiert und können anstelle von `Strateg
 - `RestoreOnStartup`: Laden und Initialisieren des letzten persistenten Zustands des Items beim Start von openHAB (wenn der Zustand des Items undefiniert ist (`UNDEF`)).
 
 ##### Cron Persistence-Trigger
-openHAB verwendet [Quarz] (http://www.quartz-scheduler.org/documentation/quartz-2.1.x/quick-start.html) für zeitbezogene Cron-Ereignisse.
-Weitere Informationen finden Sie im [Regel-Artikel]({{{{base}}}/configuration/rules-dsl.html#time-based-trigger).
+openHAB verwendet [Quarz](https://www.quartz-scheduler.org/documentation/) für zeitbezogene Cron-Ereignisse.
+Eine entsprechende Quarz Cron expression kann ganz einfach in Openhab unter Rules erstellt werden:
+1. Openhab UI: Setting Rules
+2. Neue Rule erstellen
+3. Bei einer IF Bedingung Feld Cron Expression auswählen und die gewünschten konfiguration im UI zusammenklicken
+4. Kopieren der erstellten cron expression
 
 ### Items
 
