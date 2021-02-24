@@ -4,31 +4,45 @@ openHAB kann Daten über die Zeit speichern; dies wird als Persistence bezeichne
 Die Daten können zu einem späteren Zeitpunkt abgerufen werden, z.B. um Ihr System nach dem Start wiederherzustellen oder um Diagramme für die Anzeige auf einer Benutzeroberfläche vorzubereiten.
 
 openHAB persistiert Item-Zustände in einer Datenbank, und die meisten gängigen Datenbanken werden unterstützt.
-Sie können mehr als ein Persistenz-Add-On geladen haben, und jedes davon kann unabhängig konfiguriert werden.
+Sie können mehr als ein Persistenz-Add-On geladen haben, und jedes davon kann unabhängig konfiguriert werden.  
+Standartmässig ist die rrd4j Datenbank installiert welche alle Items mit Typ Number,Date-Time,Switch,Integer speichert jedoch keine Strings (texte).  
 
 Konfigurationsanweisungen finden Sie in der Dokumentation [available persistence service add-on](/addons/#persistence) für das von Ihnen gewählte Persistenz-Add-on.
 
 ## Standard-Persistenzdienst
 
-Es ist wichtig, einen Standard-Persistenzdienst auszuwählen.
+Es ist wichtig, einen Standard-Persistenzdienst auszuwählen. --> RRD4j
 
-Um einen Standard-Persistenzdienst auszuwählen, wählen Sie in der Paper UI Konfiguration und dann System im Seitenmenü.
-Scrollen Sie nach unten zu "Persistence" und wählen Sie folgenden Standard-Persistenzdienst aus der Dropdown-Liste:
-**InfluxDB (0.9 and newer) Persistence**
+Um einen Standard-Persistenzdienst auszuwählen, wählen Sie im Openhab UI auf Settings und dann System im Seitenmenü.
+Wählen Sie folgenden Standard-Persistenzdienst aus der Dropdown-Liste:  
+**[RRD4j Persistence](https://www.openhab.org/addons/persistence/rrd4j/)**  
+
+### Zusätzlicher Persistenzdienst (influxDB)
+
+Für die Analyse und Langzeitbeobachtung wird ein zusätzlicher Dienst benötigt welcher alle Daten (inkl. Strings) in einer sogenannten timeseries Datenbnak aufzeichnet. Dieser wird verwendet um alle Daten mit einem Zeitstempel zu versehen und z.B. alle 20min zu speichern. Die Datenbank selbst läuft nicht auf Openhab sondern in einem seperaten Container.  
+**[InfluxDB (0.9 and newer) Persistence](https://www.openhab.org/addons/persistence/influxdb/)**  
 Beachten Sie, dass Sie zuerst ein Persistenz-Add-on installieren müssen, bevor Sie diese Auswahl treffen können.
 Gehen Sie hierzu unter Addons zu InfluxDB persistance v0.9 and newer und klicken sie auf installieren. 
 Stellen Sie sicher, dass Sie Ihre Wahl speichern, sobald Sie Ihren Standard-Dienst ausgewählt haben.
+Unter den Systemeinstellungen können Sie dann den den Dienst folgendermassen konfigurieren: (Die Fetten Werte sind nur eine Beispiel Konfiguration und können je nach Art des Projektes abweichen)  
+* Database URL (Adresse des containers & port) **influxdb:8086**
+* Database Version (InfluxDB Version) **InfluxDB 1**
+* Database (Name der influxDB) **openhab**
+* Rentation Policy / Data Bucket (gibt die an wie lange die Werte verbleiben bis zur Löschung, Standart 1J) **openhab**
+* User (Benutzerzugang)  **admin**
+* Token (Authentifizierungs Token erst ab v2 benötigt)
+* Typ Tag (ergänzt den Typ (Temp/ Humidity) **true**
+* Label Tag (ergänzt das Label LOTNR) **true**
+
+Die oben genannten Einstellungen werden bei der Projektierung bereits vorkonfiguriert und im Konfig file abgelegt: ${USERDATA}/config/org/openhab/influxdb.config${USERDATA}/config/org/openhab/influxdb.config  
+
 
 ## Persistenz-Konfiguration
 
 Anhand der folgenden Informationen können Sie feststellen, welche Zustände von Item persistent sind, wann sie persistent sind und wo sie gespeichert sind.
 
-Persistenzstrategien werden in einer Datei namens `influxdb.persist` konfiguriert, die in `/etc/openhab2/persistence/` gespeichert ist.
-```sudo nano /etc/openhab2/persistence/influxdb.persist```
-
-Konfiguration der Influxdb wird in der Datei influxdb.cfg vorgenommen:
-
-```sudo nano /etc/openhab2/services/influxdb.cfg```
+Persistenzstrategien werden in einer Datei namens `influxdb.persist` konfiguriert, die in ```$OH_CONF/persistence``` gespeichert ist.
+Diese Einstellungen werden bei der Projektierung bereits vorkonfiguriert.  
 
 
 ### Persistenz-Trigger
