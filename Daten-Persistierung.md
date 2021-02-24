@@ -68,7 +68,7 @@ openHAB verwendet [Quarz](https://www.quartz-scheduler.org/documentation/) für 
 Eine entsprechende Quarz Cron expression kann ganz einfach in Openhab unter Rules erstellt werden:
 1. Openhab UI: Setting Rules
 2. Neue Rule erstellen
-3. Bei einer IF Bedingung Feld Cron Expression auswählen und die gewünschten konfiguration im UI zusammenklicken
+3. Bei einer WHEN Bedingung Feld Cron Expression auswählen und die gewünschten konfiguration im UI zusammenklicken
 4. Kopieren der erstellten cron expression
 
 ### Items
