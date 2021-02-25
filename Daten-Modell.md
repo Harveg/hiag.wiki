@@ -1,13 +1,33 @@
-# Daten Model
+# Architektur (Openhab-Model) 
+
+ 
+
 Die Architektur des Projektes wird mittels Daten-Model Top-Down projektiert und weist immer die selbe Struktur auf.  
 Die hierbei entstehenden Abhängigkeiten werden mittels Studio projektiert und direkt auf Openhab übertragen.  
 Es gibt zwei arten von Abhängigkeiten:  
 
 * Group Model (Semantic)
 * Non Semantic Model  
+
+Ein Beispiel eines kompletten Models welches die Abhängigkeiten von Group Model und dem Non Sematic Model zeigt:  
 ![Semantic model](https://www.openhab.org/assets/img/example_model.ec7263dc.png)    
 
 ## Group Model
+
+
+**Location (main)**  
+    (1)  
+    |  
+    (n)  
+**Location (Unique room)**  
+    (1)  
+    |  
+    (n)  
+**Thing / Equipment (UID)**  
+    (1)  
+    |  
+    (n)  
+**Item (UID = thingTypeUID & ProductID & TypeID)* 
 
 ![Group Model](https://www.openhab.org/assets/img/ontology_relationships.d50b5cd6.jpeg)  
 **Die obige Zeichnung zeigt die Beziehung zwischen den vier Hauptkonzepten im Model.**  
