@@ -13,6 +13,7 @@ Rules können Textbasiert in sogenannten .rules dateien abgelegt und bei einer �
 Es können mehrere solche rules in der selben Datei abgelegt werden.
 
 Hier zum [Start](https://medium.com/smartsmarthome/how-to-create-rules-in-openhab-3-using-javascript-ecmascript-34ec0797d13) eine gute einführung.
+Hier die vorhandenen Beispiele aus der [Help-Libary](https://openhab-scripters.github.io/openhab-helper-libraries/Guides/But%20How%20Do%20I.html)
 
 ## Entwicklung von neuen Rules
 
