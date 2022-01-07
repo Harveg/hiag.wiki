@@ -9,6 +9,8 @@ Es gibt zwei arten von Abhängigkeiten:
 * Group Model (Semantic)
 * Non Semantic Model  
 
+Location (main) (1) | (n) Location (Unique room) (1) | (n) Thing / Equipment (UID) (1) | (n) Item (UID = thingTypeUID & ProductID & TypeID)  
+
 Ein Beispiel eines kompletten Models welches die Abhängigkeiten von Group Model und dem Non Sematic Model zeigt:  
 ![Semantic model](https://github.com/openhab/openhab-docs/blob/07dc58fab2b0d704ce3711129a196bea7e89d83d/tutorials/getting_started/images/example_model.png)    
 
